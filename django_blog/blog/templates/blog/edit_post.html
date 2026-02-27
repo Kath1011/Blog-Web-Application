@@ -33,6 +33,25 @@
                     </div>
                     
                     <div class="mb-3">
+                        <label for="{{ form.featured_image.id_for_label }}" class="form-label">Featured Image</label>
+                        {{ form.featured_image }}
+                        {% if form.featured_image.errors %}
+                            <div class="text-danger">
+                                {{ form.featured_image.errors }}
+                            </div>
+                        {% endif %}
+                        {% if post.featured_image %}
+                            <div class="mt-2">
+                                <small class="text-muted">Current image:</small><br>
+                                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="img-thumbnail" style="max-height: 200px;">
+                                <div class="form-text">Leave blank to keep current image</div>
+                            </div>
+                        {% else %}
+                            <div class="form-text">Optional: Upload an image for your post (JPG, PNG, GIF)</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
                         <label for="{{ form.content.id_for_label }}" class="form-label">Content</label>
                         {{ form.content }}
                         {% if form.content.errors %}

@@ -33,6 +33,17 @@
                     </div>
                     
                     <div class="mb-3">
+                        <label for="{{ form.featured_image.id_for_label }}" class="form-label">Featured Image</label>
+                        {{ form.featured_image }}
+                        {% if form.featured_image.errors %}
+                            <div class="text-danger">
+                                {{ form.featured_image.errors }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Optional: Upload an image for your post (JPG, PNG, GIF)</div>
+                    </div>
+                    
+                    <div class="mb-3">
                         <label for="{{ form.content.id_for_label }}" class="form-label">Content</label>
                         {{ form.content }}
                         {% if form.content.errors %}
