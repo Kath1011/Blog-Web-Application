@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - Flask Blog{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <article class="card">
+            <div class="card-body">
+                <h1 class="card-title">{{ post.title }}</h1>
+                <div class="text-muted mb-3">
+                    <small>
+                        By {{ post.author }} | 
+                        {{ post.created_at.strftime('%B %d, %Y %I:%M %p') }}
+                        {% if post.category %}
+                            | Category: <a href="{{ url_for('category_posts', category_id=post.category.id) }}">{{ post.category.name }}</a>
+                        {% endif %}
+                    </small>
+                    <div class="float-end">
+                        <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                    </div>
+                </div>
+                <div class="card-text">
+                    {{ post.content.replace('\n', '<br>')|safe }}
+                </div>
+            </div>
+        </article>
+
+        <!-- Comments Section -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Comments ({{ comments|length }})</h5>
+            </div>
+            <div class="card-body">
+                <!-- Comment Form -->
+                <div class="mb-4">
+                    <h6>Leave a Comment</h6>
+                    <form method="post" action="{{ url_for('add_comment', post_id=post.id) }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="author" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="author" name="author" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content" class="form-label">Comment</label>
+                            <textarea class="form-control" id="content" name="content" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Comment</button>
+                    </form>
+                </div>
+
+                <!-- Display Comments -->
+                {% if comments %}
+                    {% for comment in comments %}
+                        <div class="comment">
+                            <h6>{{ comment.author }}</h6>
+                            <p class="mb-1">{{ comment.content.replace('\n', '<br>')|safe }}</p>
+                            <small class="text-muted">{{ comment.created_at.strftime('%B %d, %Y %I:%M %p') }}</small>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No comments yet. Be the first to comment!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Navigation</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-sm mb-2 d-block">← Back to Home</a>
+                <a href="{{ url_for('create_post') }}" class="btn btn-primary btn-sm mb-2 d-block">Create New Post</a>
+                <a href="{{ url_for('admin') }}" class="btn btn-outline-primary btn-sm mb-2 d-block">Admin Panel</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

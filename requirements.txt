@@ -1,0 +1,15 @@
+# Django
+django==4.2.7
+
+# Flask
+flask==2.3.3
+flask-sqlalchemy==3.0.5
+flask-migrate==4.0.5
+
+# FastAPI
+fastapi==0.104.1
+uvicorn==0.24.0
+sqlalchemy==2.0.23
+
+# Common dependencies
+python-dotenv==1.0.0
