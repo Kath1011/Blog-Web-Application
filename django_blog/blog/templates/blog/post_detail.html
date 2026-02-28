@@ -38,10 +38,18 @@
                 </div>
             </div>
             
-            <!-- Image after content (Facebook style) -->
-            {% if post.featured_image %}
+            <!-- Media after content (Facebook style) -->
+            {% if post.featured_image or post.featured_video %}
                 <div class="card-body p-0">
-                    <img src="{{ post.featured_image.url }}" class="w-100" alt="{{ post.title }}" style="max-height: 500px; object-fit: cover;">
+                    {% if post.featured_image %}
+                        <img src="{{ post.featured_image.url }}" class="w-100" alt="{{ post.title }}" style="max-height: 500px; object-fit: cover;">
+                    {% endif %}
+                    {% if post.featured_video %}
+                        <video controls class="w-100" style="max-height: 500px;">
+                            <source src="{{ post.featured_video.url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    {% endif %}
                 </div>
             {% endif %}
         </article>

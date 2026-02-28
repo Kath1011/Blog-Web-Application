@@ -33,14 +33,25 @@
                     </div>
                     
                     <div class="mb-3">
-                        <label for="{{ form.featured_image.id_for_label }}" class="form-label">Featured Image</label>
+                        <label for="{{ form.featured_image.id_for_label }}" class="form-label">Featured Photo</label>
                         {{ form.featured_image }}
                         {% if form.featured_image.errors %}
                             <div class="text-danger">
                                 {{ form.featured_image.errors }}
                             </div>
                         {% endif %}
-                        <div class="form-text">Optional: Upload an image for your post (JPG, PNG, GIF)</div>
+                        <div class="form-text">Optional: Upload a photo for your post (JPG, PNG, GIF)</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.featured_video.id_for_label }}" class="form-label">Featured Video</label>
+                        {{ form.featured_video }}
+                        {% if form.featured_video.errors %}
+                            <div class="text-danger">
+                                {{ form.featured_video.errors }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Optional: Upload a video for your post (MP4, AVI, MOV)</div>
                     </div>
                     
                     <div class="mb-3">

@@ -15,6 +15,7 @@ class Post(models.Model):
     author = models.ForeignKey(User, on_delete=models.CASCADE)
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True)
     featured_image = models.ImageField(upload_to='post_images/', blank=True, null=True)
+    featured_video = models.FileField(upload_to='post_videos/', blank=True, null=True, help_text="Upload video files (MP4, AVI, MOV)")
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
     published = models.BooleanField(default=False)

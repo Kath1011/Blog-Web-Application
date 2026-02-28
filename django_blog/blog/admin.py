@@ -9,20 +9,22 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ['title', 'author', 'category', 'published', 'created_at', 'updated_at', 'thumbnail_preview']
+    list_display = ['title', 'author', 'category', 'published', 'created_at', 'updated_at', 'media_preview']
     list_filter = ['published', 'category', 'created_at']
     search_fields = ['title', 'content']
     list_editable = ['published', 'category']
     date_hierarchy = 'created_at'
     ordering = ['-created_at']
-    readonly_fields = ['thumbnail_preview']
+    readonly_fields = ['media_preview']
     
-    def thumbnail_preview(self, obj):
+    def media_preview(self, obj):
         if obj.featured_image:
             return f'<img src="{obj.featured_image.url}" width="100" height="100" style="object-fit: cover;" />'
-        return "No image"
-    thumbnail_preview.short_description = 'Image Preview'
-    thumbnail_preview.allow_tags = True
+        elif obj.featured_video:
+            return f'<video width="100" height="100" controls><source src="{obj.featured_video.url}" type="video/mp4"></video>'
+        return "No media"
+    media_preview.short_description = 'Media Preview'
+    media_preview.allow_tags = True
     
     def get_queryset(self, request):
         qs = super().get_queryset(request)
