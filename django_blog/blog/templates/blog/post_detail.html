@@ -1,14 +1,11 @@
 {% extends 'blog/base.html' %}
 
-{% block title %}{{ post.title }} - Django Blog{% endblock %}
+{% block title %}{{ post.title }} - Arwen's Blog{% endblock %}
 
 {% block content %}
 <div class="row">
     <div class="col-md-8">
         <article class="card">
-            {% if post.featured_image %}
-                <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}" style="max-height: 500px; object-fit: cover;">
-            {% endif %}
             <div class="card-body">
                 <h1 class="card-title">{{ post.title }}</h1>
                 <div class="text-muted mb-3">
@@ -25,10 +22,28 @@
                         </div>
                     {% endif %}
                 </div>
+                
+                <!-- Facebook-style content first -->
                 <div class="card-text">
-                    {{ post.content|linebreaks }}
+                    <div id="post-content" class="post-content">
+                        {{ post.content|linebreaks }}
+                    </div>
+                    {% if post.content|length > 300 %}
+                        <div class="mt-3">
+                            <button id="toggle-content" class="btn btn-link p-0 text-decoration-none" onclick="toggleContent()">
+                                <span id="toggle-text">Read less</span>
+                            </button>
+                        </div>
+                    {% endif %}
                 </div>
             </div>
+            
+            <!-- Image after content (Facebook style) -->
+            {% if post.featured_image %}
+                <div class="card-body p-0">
+                    <img src="{{ post.featured_image.url }}" class="w-100" alt="{{ post.title }}" style="max-height: 500px; object-fit: cover;">
+                </div>
+            {% endif %}
         </article>
 
         <!-- Comments Section -->
@@ -90,4 +105,21 @@
         </div>
     </div>
 </div>
+
+<script>
+function toggleContent() {
+    const content = document.getElementById('post-content');
+    const toggleText = document.getElementById('toggle-text');
+    const fullContent = `{{ post.content|linebreaks|safe }}`;
+    const shortContent = `{{ post.content|truncatewords:50|safe }}`;
+    
+    if (content.innerHTML.includes('...')) {
+        content.innerHTML = fullContent;
+        toggleText.textContent = 'Read less';
+    } else {
+        content.innerHTML = shortContent;
+        toggleText.textContent = 'Read more';
+    }
+}
+</script>
 {% endblock %}
