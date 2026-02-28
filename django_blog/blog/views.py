@@ -1,7 +1,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib import messages
-from .models import Post, Category, Comment
+from django.urls import reverse_lazy
+from django.views.generic import DeleteView
+from .models import Post, Comment, Category
 from .forms import PostForm, CommentForm
 
 def home(request):
@@ -66,3 +69,20 @@ def category_posts(request, pk):
         'category': category,
         'posts': posts
     })
+
+class PostDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Post
+    template_name = 'blog/post_confirm_delete.html'
+    success_url = reverse_lazy('home')
+    
+    def test_func(self):
+        post = self.get_object()
+        return post.author == self.user
+    
+    def handle_no_permission(self):
+        messages.error(self.request, 'You can only delete your own posts!')
+        return redirect('post_detail', pk=self.get_object().pk)
+    
+    def delete(self, request, *args, **kwargs):
+        messages.success(request, 'Post deleted successfully!')
+        return super().delete(request, *args, **kwargs)

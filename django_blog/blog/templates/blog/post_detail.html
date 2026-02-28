@@ -18,7 +18,9 @@
                     </small>
                     {% if user == post.author %}
                         <div class="float-end">
-                            <a href="{% url 'edit_post' post.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="{% url 'edit_post' post.pk %}" class="btn btn-sm btn-outline-primary me-2">Edit</a>
+                            <a href="{% url 'delete_post' post.pk %}" class="btn btn-sm btn-outline-danger" 
+                               onclick="return confirm('Are you sure you want to delete this post?')">Delete</a>
                         </div>
                     {% endif %}
                 </div>

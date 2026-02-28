@@ -38,7 +38,14 @@
                                     </a>
                                 {% endif %}
                             </small>
-                            <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary btn-sm">View Post</a>
+                            <div class="d-flex gap-2">
+                                {% if user == post.author %}
+                                    <a href="{% url 'edit_post' post.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                    <a href="{% url 'delete_post' post.pk %}" class="btn btn-sm btn-outline-danger" 
+                                       onclick="return confirm('Are you sure you want to delete this post?')">Delete</a>
+                                {% endif %}
+                                <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary btn-sm">View Post</a>
+                            </div>
                         </div>
                     </div>
                     <!-- Media after content (Facebook style) -->
