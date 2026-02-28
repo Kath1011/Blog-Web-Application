@@ -16,10 +16,20 @@
                                 {{ post.title }}
                             </a>
                         </h5>
-                        <p class="card-text">
-                            {{ post.content|truncatewords:50 }}
-                        </p>
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="card-text">
+                            <div class="post-content-wrapper" data-post-id="{{ post.pk }}">
+                                <div class="full-content" style="display: none;">{{ post.content|linebreaks }}</div>
+                                <div class="short-content">{{ post.content|truncatewords:50 }}</div>
+                            </div>
+                            {% if post.content|length > 300 %}
+                                <div class="mt-3">
+                                    <button class="btn btn-link p-0 text-decoration-none toggle-btn" data-post-id="{{ post.pk }}">
+                                        Read more
+                                    </button>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
                             <small class="text-muted">
                                 By {{ post.author.username }} | {{ post.created_at|date:"F d, Y" }}
                                 {% if post.category %}
@@ -28,7 +38,7 @@
                                     </a>
                                 {% endif %}
                             </small>
-                            <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary btn-sm">Read More</a>
+                            <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary btn-sm">View Post</a>
                         </div>
                     </div>
                     <!-- Image after content (Facebook style) -->
@@ -66,4 +76,32 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add click handlers to all toggle buttons
+    const toggleButtons = document.querySelectorAll('.toggle-btn');
+    
+    toggleButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            const postId = this.getAttribute('data-post-id');
+            const wrapper = document.querySelector('.post-content-wrapper[data-post-id="' + postId + '"]');
+            const fullContent = wrapper.querySelector('.full-content');
+            const shortContent = wrapper.querySelector('.short-content');
+            
+            if (fullContent.style.display === 'none') {
+                // Show full content
+                fullContent.style.display = 'block';
+                shortContent.style.display = 'none';
+                this.textContent = 'Read less';
+            } else {
+                // Show short content
+                fullContent.style.display = 'none';
+                shortContent.style.display = 'block';
+                this.textContent = 'Read more';
+            }
+        });
+    });
+});
+</script>
 {% endblock %}
